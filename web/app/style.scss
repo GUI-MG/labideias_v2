@@ -73,4 +73,59 @@
             }
         }
     }
+
+    &-main {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 24px;
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            
+            h1 {
+                font-size: $fontT;
+                font-weight: 600;
+            }
+
+            p {
+                font-size: $fontMG;
+            }
+        }
+
+        .inicio {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: start;
+            width: 100%;
+
+            &-header {
+                display: flex;
+                flex-direction: row;
+                justify-content: start;
+                width: 100%;
+                align-items: center;
+                
+                h2 {
+                    @extend .inicio-header;
+                    font-size: $fontGP;
+                    font-weight: bold;
+                    gap: 2px;
+                }
+            }
+
+            &-content {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                align-items: center;
+                justify-content: start; 
+            }
+        }
+    }
 }

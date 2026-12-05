@@ -15,8 +15,8 @@ export default function HomePage() {
       <header className="home-page-header">
         <nav className="home-page-header-nav">
           <div className="images">
-            <Image src={"/web/public/logo.png"} alt="Laboratório de Ideias Logo" width={40} height={40}></Image>
-            <Image src={"/web/public/ifrs-logo.svg"} alt="IFRS Logo" width={40} height={40}></Image>
+            <Image src={"/public/logo.png"} alt="Laboratório de Ideias Logo" width={40} height={40}></Image>
+            <Image src={"/public/ifrs-logo.svg"} alt="IFRS Logo" width={40} height={40}></Image>
           </div>
           <ul className="nav-list">
             <li className="drop-menu">
@@ -82,9 +82,11 @@ export default function HomePage() {
           <p>Aprendendo e criando inovações.</p>
         </section>
         <section className="inicio">
-          <header className="header-inicio">
-            <span className="material-symbols-outlined">home</span>
-            <h2>Início</h2>
+          <header className="inicio-header">
+            <h2>
+              <span className="material-symbols-outlined">home</span>
+              Início
+            </h2>
           </header>
           <main className="inicio-content">
             <h4>Seja muito bem-vindo!</h4>
