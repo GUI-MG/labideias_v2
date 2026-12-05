@@ -1,0 +1,85 @@
+@use "../../config/theme.scss" as *;
+
+.header {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 140px;
+    background: linear-gradient(to right, $primaryColor, $primaryColorVariant);
+    box-shadow: 2px 16px 8px rgba($color: #000000, $alpha: 0.12);
+
+    &-nav {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 10px 30px;
+
+        .images {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 5px;
+            
+            img {
+                width: 120px;
+                height: 120px;
+                
+                @media (max-width: 768px) {
+                    width: 100px;
+                    height: 100px;
+                }
+
+                @media (max-width: 468px) {
+                    width: 80px;
+                    height: 80px;
+                }
+            }
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: end;
+            gap: 10px;
+
+            .drop-menu {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: start;
+                width: fit-content;
+                padding: 10px;
+                position: relative;
+
+                .drop-menu-navigation {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: start;
+                    width: fit-content;
+                    padding: 8px 6px;
+                    position: relative;
+                    top: 40px;
+                    right: 100px;
+                    height: fit-content;
+
+                    .menu-item {
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        justify-content: start;
+                        gap: 5px;
+
+                        &:hover {
+                            transform: translateY(-1px);
+                            
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

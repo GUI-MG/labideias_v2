@@ -7,78 +7,10 @@
     height: 100%;
     color: black;
 
-    &-header {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        min-height: 120px;
-        background-color: $primaryColorVariant;
-        box-shadow: 2px 16px 8px rgba($color: #000000, $alpha: 0.12);
-
-        &-nav {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            padding: 10px 30px;
-
-            .images {
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                justify-content: start;
-                gap: 8px;
-                height: 100%;
-            }
-
-            .nav-list {
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                justify-content: end;
-                gap: 10px;
-
-                .drop-menu {
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    justify-content: start;
-                    width: fit-content;
-                    padding: 10px;
-                    position: relative;
-
-                    .drop-menu-navigation {
-                        display: flex;
-                        flex-direction: column;
-                        align-items: center;
-                        justify-content: start;
-                        width: fit-content;
-                        padding: 8px 6px;
-
-                        .menu-item {
-                            display: flex;
-                            flex-direction: row;
-                            align-items: center;
-                            justify-content: start;
-                            gap: 5px;
-    
-                            &:hover {
-                                transform: translateY(-1px);
-                                
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
     &-main {
         display: flex;
         flex-direction: column;
         width: 100%;
-        padding: 24px;
 
         .hero {
             display: flex;
@@ -86,46 +18,162 @@
             align-items: center;
             justify-content: center;
             width: 100%;
+            padding: 24px;
+            background-color: rgba($color: #000000, $alpha: 0.045);
             
             h1 {
                 font-size: $fontT;
                 font-weight: 600;
+                text-align: center;
             }
-
+            
             p {
                 font-size: $fontMG;
+                text-align: center;
+            }
+        }
+
+        .home-page-navigation {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 24px;
+            
+            &-header {
+                @extend .home-page-navigation;
+                padding: 0;
+                margin: 0 0 10px 0;
+
+                h2 {
+                    font-size: $fontGP;
+                    width: 100%;
+                    font-weight: 600;
+                }
+            }
+
+            &-actions {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                width: 100%;
+                gap: 10px;
+                
+                @media (max-width: 768px) {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .toObjetivos {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: start;
+                    padding: 16px;
+                    border-radius: 10px;
+                    box-shadow: 6px 10px 8px rgba($color: #000000, $alpha: 0.12);
+                    border: 1px solid $borderColor;
+                    transition: all .3s ease-in-out;
+
+                    h3 {
+                        display: flex;
+                        flex-direction: row;
+                        width: 100%;
+                        align-items: center;
+                        justify-content: start;
+                        gap: 3px;
+                        font-size: $fontM;
+                    }
+
+                    &:hover {
+                        transform: translate3d(1px, -1px, 2px);
+                        box-shadow: 8px 14px 10px rgba($color: #000000, $alpha: 0.25);
+                    }
+                }
+
+                .toProjetos {
+                    @extend .toObjetivos;
+                }
+
+                .toEquipe {
+                    @extend .toObjetivos;
+                }
+
+                .toParticipacoes {
+                    @extend .toObjetivos;
+                }
             }
         }
 
         .inicio {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             align-items: center;
             justify-content: start;
             width: 100%;
-
-            &-header {
+            padding: 24px;
+            gap: 10px;
+            background-color: rgba($color: #000000, $alpha: 0.045);
+            
+            &-inner {
                 display: flex;
-                flex-direction: row;
+                flex-direction: column;
+                align-items: center;
                 justify-content: start;
                 width: 100%;
-                align-items: center;
+                box-shadow: 6px 10px 4px rgba($color: #000000, $alpha: 0.3);
+                border-radius: 20px;
+                border: 1px solid black;
+                padding: 10px;
                 
-                h2 {
-                    @extend .inicio-header;
-                    font-size: $fontGP;
-                    font-weight: bold;
-                    gap: 2px;
+                &:hover {
                 }
+
             }
 
+            
             &-content {
                 display: flex;
                 flex-direction: column;
                 width: 100%;
                 align-items: center;
-                justify-content: start; 
+                justify-content: start;
+                
+                &-header {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: start;
+                    width: 100%;
+                    align-items: center;
+                    
+                    h2 {
+                        @extend .inicio-content-header;
+                        font-size: $fontGP;
+                        font-weight: bold;
+                        gap: 2px;
+                    }
+                    
+                    span {
+                        font-size: $fontGG;
+                    }
+                }
+
+                &-text {
+                    p {
+                        color: black;
+                        font-size: $fontM;
+                    }
+                }
             }
+           
+        }
+
+        .objetivos {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: start;
+            width: 100%;
+            padding: 24px;
         }
     }
 }
