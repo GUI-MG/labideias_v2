@@ -26,6 +26,10 @@
         cursor: pointer;
         border: none;
 
+        @media (max-width: 968px) {
+            padding: 6px 4px;
+        }
+
         &:hover {
             transform: translateY(-1px);
             background-color: $hoverColor;

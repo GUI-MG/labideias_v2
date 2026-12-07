@@ -3,14 +3,9 @@
 import Link from "next/link";
 import "./style.scss";
 import Image from "next/image";
-import { useState } from "react";
-import { PrimaryButton } from "@/components/PrimaryButton";
-import { SecondaryButton } from "@/components/SecondaryButton";
 import { Header } from "@/components/Header";
 
 export default function HomePage() {
-
-  const [ dropMenuOpen, setDropMenuOpen ] = useState(false);
 
   return (
     <section className="home-page">
@@ -86,8 +81,7 @@ export default function HomePage() {
                 O Laboratório de Ideias é um Projeto de Ensino que visa fomentar a criatividade e curiosidade de seus participantes, além de desenvolver soluções para problemas e demandas. 
                 Seu foco não é apenas resolver demandas, mas também promover o aprendizado dos participantes. 
                 Abaixo, você encontrará mais informações sobre o projeto, seus objetivos, participações, soluções desenvolvidas, integrantes e até um espaço para cadastrar sua ideia. 
-                O Laboratório de Ideias faz parte do grupo <a href="http://dgp.cnpq.br/dgp/espelhogrupo/796428" target="_blank">Desenvolvimento Interdisciplinar de Sistemas e Inovações</a>. 
-                Tem uma ideia ou demanda para compartilhar? <Link href={"./cadastroIdeia/page.tsx"}>Clique aqui</Link> e cadastre!
+                Além disso, o Laboratório de Ideias faz parte do grupo <a href="https://dgp.cnpq.br/dgp/espelhogrupo/796428" target="_blank">Desenvolvimento Interdisciplinar de Sistemas e Inovações</a>. 
               </p>
             </div>
           </main>
@@ -95,19 +89,24 @@ export default function HomePage() {
 
         {/* Objetivos */}
         <section className="objetivos" id="objetivos">
-          <header className="objetivos-header">
-            <h2>
-              <span className="material-symbols-outlined">flag</span>
-              Objetivos
-            </h2>
-          </header>
           <main className="objetivos-content">
-            <p>
-              O objetivo principal do projeto é fomentar e elaborar propostas de inovação tecnológica que atendam às demandas da sociedade local, 
-              incentivando os alunos do Curso Técnico em Informática a explorar sua criatividade e espírito empreendedor. 
-              Além disso, busca melhorar habilidades sociais, de apresentação e despertar o interesse por aprender mais sobre a área.
-            </p>
+            <header className="objetivos-content-header">
+              <h2>
+                <span className="material-symbols-outlined">flag</span>
+                Objetivos
+              </h2>
+            </header>
+            <div className="objetivos-content-text">
+              <p>
+                O objetivo principal do projeto é fomentar e elaborar propostas de inovação tecnológica que atendam às demandas da sociedade local, 
+                incentivando os alunos do Curso Técnico em Informática a explorar sua criatividade e espírito empreendedor. 
+                Além disso, busca melhorar habilidades sociais, de apresentação e despertar o interesse por aprender mais sobre a área.
+              </p>
+            </div>
           </main>
+          <div className="objetivos-image">
+            <Image src={`/lab_ideias_objetivos.png`} alt="Ilustração - Objetivos" height={600} width={600} />
+          </div>
         </section>
       </main>
     </section>
