@@ -6,7 +6,6 @@ type primaryButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
     icon?: React.ReactNode,
     isAsync?: boolean,
     isDropMenu?: boolean,
-    isNav?: boolean;
 }
 
 export const PrimaryButton = (props: primaryButtonProps) => {
@@ -16,7 +15,7 @@ export const PrimaryButton = (props: primaryButtonProps) => {
     return (
         <button
             type="button"
-            className={`primaryButton ${props.isNav ? "nav" : ""}`}
+            className={`primaryButton`}
             disabled={loading}
             
             onClick={async () => {
