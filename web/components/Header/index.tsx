@@ -1,22 +1,23 @@
 import "./style.scss";
-import { useRouter } from "next/navigation";
-import { ABASHOMEPAGE } from "../commonData";
+import React, { useState } from "react";
+import Link from "next/link";
+import { NavigationMenu } from "../NavigationMenu";
 
+type HeaderProps = {
+    navigationMenu: React.ReactNode,
+}
 
-export function Header() {
+export function Header(props: HeaderProps) {
 
-    const router = useRouter();
-    const ABAS = ABASHOMEPAGE;
+    const [ active, setActive ] = useState(false);
 
     return (
         <header className="header">
-            <nav className="nav-list">
-              <ul className="abas-list">
-                {ABAS.map((index, aba) => {
-                    return <li className="nav-list-item" key={index}>{aba}</li>;
-                })}  
-              </ul>
-            </nav>
+            <div className="title">
+                <img src="/logo.png" alt="Logo Laboratório de Ideias" />
+                <h2>Laboratório de Ideias</h2>
+            </div>
+            {props.navigationMenu}
         </header>
     )
 }

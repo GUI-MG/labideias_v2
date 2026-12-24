@@ -1,0 +1,10 @@
+@use "../../config/theme.scss" as *;
+
+.navigation {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: $superficieSecundaria;
+}

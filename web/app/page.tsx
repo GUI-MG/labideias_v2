@@ -1,7 +1,9 @@
 'use client'
 
+import { NavigationMenu } from "@/components/NavigationMenu";
 import "./style.scss";
 import { Header } from "@/components/Header";
+import { ABASHOMEPAGE } from "@/components/commonData";
 
 export default function HomePage() {
 
@@ -9,9 +11,12 @@ export default function HomePage() {
     <section className="home-page">
       
       {/* Header */}
-      <Header />
+      <Header 
+        navigationMenu={<NavigationMenu abas={ABASHOMEPAGE}/>}
+      />
 
-      
+      {/* Navegação da Página */}
+      <NavigationMenu abas={ABASHOMEPAGE} />
 
     </section>
   );

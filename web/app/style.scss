@@ -1,2 +1,8 @@
 @use "../config/theme.scss" as *;
 
+.home-page {
+    display: flex;
+    flex-direction: column;
+    max-width: 1200px;
+    width: 100%;
+}
