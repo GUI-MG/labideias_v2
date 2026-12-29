@@ -6,5 +6,48 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    background-color: $superficieSecundaria;
+    padding: 24px;
+
+    &-header {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: start;
+        width: fit-content;
+        padding: 10px;
+        
+        h4 {
+            color: $textoSecundario;
+            font-weight: 500;
+            font-size: $fontM;
+        }
+    }
+
+    &-items {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: fit-content;
+        gap: 10px;
+        padding: 10px;
+        
+        &-item {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            width: calc(fit-content + 10px);
+            
+            &-link {
+                font-size: $fontM;
+                color: $textoSecundario;
+                font-weight: 500;
+                transition: all .22s ease-in-out;
+                
+                &:hover {
+                    color: $textoPrincipal;
+                }
+            }
+        }
+    }
 }

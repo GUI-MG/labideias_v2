@@ -3,8 +3,10 @@ import "./style.scss";
 import Link from "next/link";
 
 type NavigationMenuProps = {
-    abas?: string[],
+    abas: string[],
     title?: boolean,
+    indexOnItems?: boolean,
+    backgroundColor?: boolean,
 }
 
 export function NavigationMenu(props: NavigationMenuProps) {
@@ -12,26 +14,36 @@ export function NavigationMenu(props: NavigationMenuProps) {
     const [ active, setActive ] = useState(false)
 
     return (
-        <section className="navigation">
+        <section className="navigation" style={{backgroundColor: `${props.backgroundColor ? `$superficieSecundaria` : ""}`}}>
             {props.title ? 
             <header className="navigation-header">
                 <h4>Navegação da Página</h4>
             </header> : ""}
-            <div className="navigation-items">
-                {props.abas ? props.abas.map((aba, index) => (
-                    <li 
-                    className={`nav-list-item`} 
+            <ul className="navigation-items">
+                {props.abas.map((aba, index) => {
+                    let indexCorrigido = null;
+                    if(props.indexOnItems) indexCorrigido = "0" + (index+1);
+
+                    const ABAINDEX = aba.toLocaleLowerCase();
+
+                    return <li 
+                    className={`navigation-items-item`} 
                     key={index}>
                         <Link
-                        className={`nav-list-link ${active ? "active" : ""}`}
-                        href={`#${aba}`} 
+                        className={`navigation-items-item-link ${active ? "active" : ""}`}
+                        href={`#${ABAINDEX}`} 
                         onClick={() => setActive(!active)}
                         key={index}>
-                            {aba}
+                            {props.indexOnItems ? ( 
+                                indexCorrigido + ". " + aba
+                            )
+                            :
+                            (aba)
+                            }
                         </Link>
                     </li>
-                )) : ""}
-            </div>
+                })}
+            </ul>
         </section>
     )
 }

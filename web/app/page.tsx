@@ -16,7 +16,7 @@ export default function HomePage() {
       />
 
       {/* Navegação da Página */}
-      <NavigationMenu abas={ABASHOMEPAGE} />
+      <NavigationMenu abas={ABASHOMEPAGE} title indexOnItems/>
 
     </section>
   );
